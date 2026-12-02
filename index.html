@@ -20554,6 +20554,7 @@ function kempenAktif() { const k = kempenT(), n = Date.now(); return !!k && (!k.
 const BULAN_BM = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
 function tarikhBM(ms) { const d = new Date(+ms + 8 * 3600e3); return d.getUTCDate() + ' ' + BULAN_BM[d.getUTCMonth()]; } // waktu Malaysia
 function tarikhPenuh(ms) { const d = new Date(+ms + 8 * 3600e3); return d.getUTCDate() + ' ' + BULAN_BM[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+const NOTIS_RENTAK = 'Termasuk pemain latihan Sudut Belajar untuk beri saingan.';
 const MUSIM = { info: null }; // dikemas kini setiap kali ?a=top dipanggil
 const labelTempoh = () => MUSIM.info ? 'musim ini' : 'bulan ini';
 function sehari(rm, hari) { const x = rm / (hari || 1); return x < 1 ? Math.round(x * 100) + ' sen' : 'RM' + x.toFixed(2); }
@@ -20633,7 +20634,7 @@ function premium(s, y, t, rank) {
       <div><span><img class="pm-i3" src="aset/p3-pm-ramalan.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span><b>Ramalan UASA</b><p>Darjah 4–6: soalan setara UASA untuk 4 subjek, termasuk Graf &amp; Rajah (Matematik Bahagian B) dan Data &amp; Radas (Sains Bahagian C).</p></div>
       <div><span><img class="pm-i3" src="aset/p3-pm-prestasi.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span><b>Laporan ibu bapa</b><p>Minit belajar harian, penguasaan setiap subjek, topik yang perlu bantuan dan cadangan setiap minggu.</p></div>
       <div><span><img class="pm-i3" src="aset/p3-pm-suara.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span><b>Suara untuk Reading</b><p>Petikan English dibacakan, ayat diserlahkan semasa dibaca. Laju boleh dilaraskan.</p></div>
-      <div><span><img class="pm-i3" src="aset/p3-pm-ranking.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span><b>Hadiah juara musim</b><p>Mata ranking ×2 hingga ×4. Pemain Premium teratas setiap musim menerima hadiah misteri 🎁.</p></div>
+      <div><span><img class="pm-i3" src="aset/p3-pm-ranking.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span><b>Mata ranking berganda</b><p>Mata ranking ×2 hingga ×4. Naik Dewan Ranking darjah anak lebih pantas.</p></div>
       <div><span><img class="pm-i3" src="aset/p3-pm-awan.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></span><b>Semua peranti</b><p>Premium ikut profil anak. Log masuk di telefon, tablet atau komputer, kemajuan tetap sama.</p></div>
     </div>
     <h2 class="pm-h">Percuma vs Premium</h2>
@@ -20643,7 +20644,7 @@ function premium(s, y, t, rank) {
       <tr><td>Hulubalang, Panglima &amp; Laksamana</td><td>—</td><td>✅</td></tr>
       <tr><td>Ramalan UASA, Graf &amp; Rajah (D4–6)</td><td>—</td><td>✅</td></tr>
       <tr><td>Laporan penuh ibu bapa</td><td>Asas</td><td>✅</td></tr>
-      <tr><td>Hadiah juara musim</td><td>—</td><td>✅</td></tr>
+      <tr><td>Mata ranking ×2 hingga ×4</td><td>—</td><td>✅</td></tr>
       <tr><td>Sedia ke Tahun 1 (prasekolah)</td><td>14 permainan</td><td>50 · Pakej D1</td></tr>
     </tbody></table>
     <div class="bonuskotak"><span class="pitab">🎁 BONUS</span>
@@ -20922,7 +20923,7 @@ function mula() {
       <section class="kad utama" aria-labelledby="kpremium">
         <span class="lencanakad">Paling berbaloi</span>
         <h2 id="kpremium">Premium <span>RM${hargaRM('2bulan')}<small style="font-size:13px;font-weight:600;color:var(--muted)"> / ${tt('hari_2bulan')} hari</small></span></h2>
-        <ul><li>Semua dalam Percuma</li><li>Tahap <b>Hulubalang, Panglima &amp; Laksamana</b> (gaya UASA)</li><li>Semua subjek bagi satu darjah pilihan</li><li>Mata ranking ×2, ×3, ×4 · layak hadiah juara musim</li></ul>
+        <ul><li>Semua dalam Percuma</li><li>Tahap <b>Hulubalang, Panglima &amp; Laksamana</b> (gaya UASA)</li><li>Semua subjek bagi satu darjah pilihan</li><li>Mata ranking ×2, ×3, ×4</li></ul>
         <a class="btn pri" href="#premium" style="justify-content:center">Pilih pakej Premium</a>
         <p style="margin:0;font-size:12.5px;color:var(--muted);text-align:center">${hargaAwal('2bulan') ? `Harga awal hingga ${tarikhBM(tt('harga_2bulan_awal_tamat'))}, kemudian RM${tt('harga_2bulan')}. ` : ''}Pakej Setahun RM${hargaRM('setahun')} juga ada.</p>
       </section>
@@ -20950,7 +20951,7 @@ function faq() {
     ${Q('Terlupa kata laluan?', `<p>Tekan <b>Lupa kata laluan?</b> di halaman log masuk. Kod 6 angka dihantar ke emel ibu bapa (sah 30 minit).</p>`)}
     ${Q('Perlu muat turun app?', `<p>Tidak. Buka <b>sudutbelajarpro.com</b> di mana-mana peranti dan <a href="#pasang">tambah ke skrin utama</a>. Untuk tablet anak, guna <b>📲 Hantar ke peranti anak</b> di halaman Akaun.</p>`)}
     ${Q('Ada untuk anak prasekolah?', `<p>Ada. <a href="#sedia"><b>Sedia ke Tahun 1</b></a>: 50 permainan untuk anak 5–6 tahun, 14 percuma. Kesemuanya dibuka sebagai 🎁 BONUS dalam Pakej Darjah 1.</p>`)}
-    ${Q('Apa itu musim ranking? Berapa lama?', `<p><b>1 musim = ${tt('musim_bulan')} bulan.</b> Musim 1 bermula ${tarikhPenuh(tt('musim_mula'))} hingga ${tarikhPenuh((() => { const d = new Date(+tt('musim_mula') + 8 * 3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + (+tt('musim_bulan') || 3), d.getUTCDate()) - 8 * 3600e3 - 1; })())}. Setiap musim baharu, mata ranking semua pemain bermula semula dari kosong. Pemain 👑 Premium dengan mata tertinggi menerima <b>hadiah misteri</b> 🎁 di akhir musim.</p>`)}
+    ${Q('Apa itu musim ranking? Berapa lama?', `<p><b>1 musim = ${tt('musim_bulan')} bulan.</b> Musim 1 bermula ${tarikhPenuh(tt('musim_mula'))} hingga ${tarikhPenuh((() => { const d = new Date(+tt('musim_mula') + 8 * 3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + (+tt('musim_bulan') || 3), d.getUTCDate()) - 8 * 3600e3 - 1; })())}. Setiap musim baharu, mata ranking semua pemain bermula semula dari kosong.</p>`)}
     ${kempenAktif() && k && k.kod ? Q('Apa itu kod kempen ' + esc(k.kod) + '?', `<p>${k.had ? k.had + ' pengguna terawal' : 'Pengguna awal'} dapat Premium <b>percuma ${k.hari} hari</b> untuk satu darjah${k.tamat ? ` hingga ${tarikhPenuh(k.tamat - 1)}` : ''}. Sekali bagi setiap profil.</p>`) : ''}
     ${Q('Bagaimana menghubungi kami?', `<p>Sila hubungi kami melalui emel atau WhatsApp:<br>📧 Emel: <a href="mailto:${EMEL_HUB}">${EMEL_HUB}</a><br>💬 WhatsApp: <a href="${waHub()}" target="_blank" rel="noopener">${WA_PAPAR}</a><br>Kami membalas dalam tempoh 24 jam.</p>`)}
   </section>`;
@@ -21301,12 +21302,11 @@ function ranking() {
       const M = r.musim, kini = r.kini || Date.now();
       $('#lbtajuk').innerHTML = IKON3D.piala() + (M ? 'Ranking ' + esc(M.nama) : 'Ranking Bulanan');
       $('#lbinfo').innerHTML = M
-        ? `<b>${tarikhPenuh(M.mula)} – ${tarikhPenuh(M.tamat)}</b> · tamat dalam <b>${Math.max(0, Math.ceil((M.tamat - kini) / 864e5))} hari</b><br>🎁 <b>Hadiah misteri</b> untuk pemain <b>👑 Premium</b> dengan mata tertinggi pada akhir musim. Papan bermula semula setiap musim.`
-        : `<b>Paparan pra-pelancaran</b> — pertandingan sebenar (Musim 1) bermula <b>${tarikhPenuh(tt('musim_mula'))}</b>. Semua mata bermula dari kosong, dan pemain 👑 Premium tertinggi pada akhir musim menang <b>hadiah misteri</b> 🎁.`;
-      const calon = !fD && M ? r.top.findIndex(x => x[4]) : -1;
+        ? `<b>${tarikhPenuh(M.mula)} – ${tarikhPenuh(M.tamat)}</b> · tamat dalam <b>${Math.max(0, Math.ceil((M.tamat - kini) / 864e5))} hari</b><br>Papan bermula semula setiap musim.${r.rentak ? '<br><span style="font-size:13px;color:var(--muted)">' + NOTIS_RENTAK + '</span>' : ''}`
+        : `<b>Paparan pra-pelancaran</b> — pertandingan sebenar (Musim 1) bermula <b>${tarikhPenuh(tt('musim_mula'))}</b>. Semua mata bermula dari kosong.`;
       const med = [IKON3D.pingat(1), IKON3D.pingat(2), IKON3D.pingat(3)];
       $('#lb').innerHTML = r.top.length ? r.top.map((x, i) => `<div style="display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);${P && x[0].toLowerCase() === P.nick.toLowerCase() ? 'background:#fff8e1;border-radius:8px' : ''}">
-        <b style="width:36px;text-align:center">${med[i] || (i + 1)}</b><span style="flex:1;min-width:0"><span style="font-weight:600">${esc(x[0])}</span>${x[4] ? ' <span title="Premium" aria-label="Premium">👑</span>' : ''}${i === calon ? ' <span style="font-size:11px;font-weight:800;background:#1e7a46;color:#fff;border-radius:999px;padding:2px 8px;white-space:nowrap">CALON JUARA 🎁</span>' : ''}${x[3] ? `<br><span style="font-size:11.5px;color:var(--muted)">🏫 ${esc(x[3])}</span>` : ''}</span><span style="color:var(--muted);font-size:13px">D${x[1]}</span><b>${x[2]} mata</b></div>`).join('')
+        <b style="width:36px;text-align:center">${med[i] || (i + 1)}</b><span style="flex:1;min-width:0"><span style="font-weight:600">${esc(x[0])}</span>${x[4] ? ' <span title="Premium" aria-label="Premium">👑</span>' : ''}${x[3] ? `<br><span style="font-size:11.5px;color:var(--muted)">🏫 ${esc(x[3])}</span>` : ''}</span><span style="color:var(--muted);font-size:13px">D${x[1]}</span><b>${x[2]} mata</b></div>`).join('')
       : `<p style="padding:10px 0">Belum ada pemain ${M ? 'musim ini' : 'bulan ini'} — jadilah yang pertama! 🚀</p>`;
     } catch (e) { $('#lb').innerHTML = '<p style="padding:10px 0">⚠️ Tidak dapat memuatkan ranking. Cuba lagi sebentar.</p>'; }
   };
